@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useAddTodoMutation, useDeleteTodoMutation, useGetTodosQuery, useUpdateTodoMutation } from "../../services/todoApi";
 
 function Todolist() {
-  const { data: todos = [], refetch } = useGetTodosQuery();
+  const { data: todos = [],   refetch } = useGetTodosQuery();
   const [addTodo] = useAddTodoMutation();
   const [deleteTodo] = useDeleteTodoMutation();
   const [updateTodo] = useUpdateTodoMutation();
@@ -39,7 +39,7 @@ function Todolist() {
           <div className="d-flex mb-3">
             <input className="form-control me-2" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Enter todo"/>
             <button className={`btn ${editId ? "btn-secondary" : "btn-primary"}`} onClick={handleAddOrUpdate}>{editId ? "Update" : "Add"}</button>
-          </div>
+          </div> 
           <ul className="list-group">
             {todos.map((todo) => (
               <li key={todo._id} className="list-group-item d-flex justify-content-between align-items-center">
